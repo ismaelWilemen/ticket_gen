@@ -1,0 +1,76 @@
+{% extends "base.html" %} {% block mobile_header %} {% include
+"mobile_header.html" %} {% endblock %} {% block header %} {% include
+"header.html" %} {% endblock %} {% block main %}
+<main class="form-container">
+  <section class="ticket-form-container">
+    <form
+      method="post"
+      action="/registro"
+      name="ticket_form"
+      class="ticket-form"
+      id="ticket_form"
+    >
+      <div class="ticket-form-item-wrapper form-titulo">
+        <label for="titulo" class="ticket-form-label">Título</label>
+        <input type="text" class="ticket-form-info" id="titulo" name="titulo" />
+      </div>
+
+      <div class="ticket-form-item-wrapper">
+        <label for="solicitante" class="ticket-form-label">Solicitante</label>
+        <input
+          type="text"
+          class="ticket-form-info"
+          id="solicitante"
+          name="solicitante"
+        />
+      </div>
+
+      <div class="ticket-form-item-wrapper">
+        <label for="profissao" class="ticket-form-label">Profissão</label>
+        <input
+          type="text"
+          class="ticket-form-info"
+          id="profissao"
+          name="profissao"
+        />
+      </div>
+
+      <div class="ticket-form-item-wrapper">
+        <label for="setor" class="ticket-form-label">Setor</label>
+        <input type="text" class="ticket-form-info" id="setor" name="setor" />
+      </div>
+
+      <div class="ticket-form-item-wrapper">
+        <label for="descricao" class="ticket-form-label">Descrição</label>
+        <input
+          type="text"
+          class="ticket-form-info"
+          id="descricao"
+          name="descricao"
+        />
+      </div>
+
+      <div class="ticket-form-item-wrapper form-solucao">
+        <label for="solucao" class="ticket-form-label">Solução</label>
+        <input
+          type="text"
+          class="ticket-form-info"
+          id="solucao"
+          name="solucao"
+        />
+      </div>
+    </form>
+  </section>
+  <div class="ticket-reg-actions-container">
+    <button type="submit" form="ticket_form" class="ticket-save">
+      <img src="/static/img/save.svg" alt="" class="ticket-save-svg" />
+    </button>
+    <button type="button" class="ticket-clear">
+      <img src="/static/img/cancel.svg" alt="" class="ticket-clear-svg" />
+    </button>
+  </div>
+</main>
+
+<script src="/static/src/registro.js"></script>
+<script src="/static/src/header.js"></script>
+{% endblock %}

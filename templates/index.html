@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block mobile_header %}
+<div class="mobile-header-index-container">
+    <img src="/static/img/logo-salux-full.png" alt="Logo Salux" class="mobile-header-index-logo">
+</div>
+{% endblock %}
+
+{% block main %}
+<div class="main-container">
+  <a href="{{ historico_tickets }}" class="link-btn link-btn-hist">Acessar histórico de tickets</a>
+  <a href="{{ registro_ticket }}" class="link-btn link-btn-reg">Registrar um ticket</a>
+  <a href="{{ template_exp }}" class="link-btn link-btn-rel">Template do fim de expediente</a>
+</div>
+{% endblock %}

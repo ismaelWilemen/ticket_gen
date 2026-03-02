@@ -1,0 +1,365 @@
+@import "colors.css";
+
+.hist-container {
+  margin: 10vh 10vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.query-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.5rem;
+}
+
+.query {
+  padding: 0.5rem;
+  background-color: var(--pri-color);
+  color: var(--light-color);
+  border: 2px solid var(--light-color);
+  border-radius: 0.3rem;
+}
+
+.query.open {
+  border-radius: 0.3rem 0.3rem 0 0;
+}
+
+.query-name {
+  flex: 1 0 100%;
+  border-radius: 0.3rem;
+  height: 100%;
+}
+
+.query-name::placeholder {
+  color: var(--light-color);
+  opacity: 50%;
+}
+
+.filter-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.query-filter-date-wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.query-filter {
+  width: 22vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all ease-in-out 0.3s;
+  margin-right: 2rem;
+}
+
+.query-filter:hover {
+  background-color: var(--sec-color);
+  transition: all ease-in-out 0.3s;
+}
+
+.query-filter-svg {
+  width: 1rem;
+  transition: all ease-in-out 0.3s;
+}
+
+.query-filter-svg.up {
+  transform: rotate(-180deg);
+  transition: all ease-in-out 0.3s;
+}
+
+.filter-dropdown-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 100%;
+  overflow: hidden;
+  margin-top: -2px;
+  border-bottom: 2px solid var(--light-color);
+  border-left: 2px solid var(--light-color);
+  border-right: 2px solid var(--light-color);
+  border-radius: 0 0 0.3rem 0.3rem;
+  background-color: var(--pri-color);
+  transition: all ease-in-out 0.2s;
+  transform-origin: top;
+  padding: 0.5rem;
+  transform: scaleY(0);
+  position: absolute;
+  top: 2.6rem;
+}
+
+.filter-dropdown-container.visible {
+  transform: scaleY(1);
+}
+
+.query-filter-chip {
+  background-color: var(--pri-color);
+  color: var(--light-color);
+  border: 2px solid var(--light-color);
+  border-radius: 0.3rem;
+  padding: 0.3rem;
+  transition: all ease-in-out 0.3s;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.query-filter-chip.fade-out {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+.query-filter-chip.fade-in {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.query-filter-chip:hover {
+  background-color: var(--ter-color);
+  transition: all ease-in-out 0.3s;
+}
+
+.query-filter-chip.selected {
+  background-color: var(--sec-color);
+  transition: all ease-in-out 0.3s;
+}
+
+.query-filter-chip.selected:hover {
+  background-color: var(--ter-color);
+  transition: all ease-in-out 0.3s;
+}
+
+.ticket-info-wrapper.ticket-data-wrapper {
+  display: none;
+}
+
+.no-ticket-container {
+  margin-top: 5rem;
+  color: var(--light-color);
+  background-color: var(--pri-color);
+  padding: 3rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--light-color);
+  border-radius: 0.3rem;
+}
+
+.isHidden {
+  display: none;
+}
+
+.ticket-container {
+  display: flex;
+  margin-top: 10vh;
+  flex-direction: column;
+  background-color: var(--pri-color);
+  color: var(--light-color);
+  border: 2px solid var(--light-color);
+  border-radius: 0.3rem 0.3rem 0 0.3rem;
+  padding: 1.5rem;
+}
+
+.ticket-body-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.ticket-info {
+  background-color: var(--pri-color);
+  color: var(--light-color);
+  border: 2px solid var(--light-color);
+  border-radius: 0.3rem;
+  min-height: 2rem;
+}
+
+.ticket-hist-actions-container {
+  width: 60%;
+  height: 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: -2px;
+  margin-left: auto;
+  background-color: var(--pri-color);
+  border-right: 2px solid var(--light-color);
+  border-bottom: 2px solid var(--light-color);
+  border-left: 2px solid var(--light-color);
+  border-radius: 0 0 0.3rem 0.3rem;
+}
+
+.ticket-copy,
+.ticket-clone,
+.ticket-count-container {
+  background-color: transparent;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--light-color);
+  padding: 5px;
+  border-radius: 0.3rem;
+  transition: all ease-in-out 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-copy-svg,
+.ticket-clone-svg {
+  width: 25px;
+  height: 25px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ticket-ok-svg {
+  width: 40px;
+  height: 40px;
+}
+
+.ticket-copy.copiado .ticket-copy-svg {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.ticket-copy .ticket-ok-svg {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ticket-copy.copiado .ticket-ok-svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ticket-count {
+  color: var(--light-color);
+  font-size: 1.6rem;
+}
+
+.ticket-copy:hover,
+.ticket-clone:hover,
+.ticket-count-container:hover {
+  transform: scale(1.1);
+  background-color: var(--sec-color);
+  transition: all ease-in-out 0.2s;
+}
+
+.clone-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: transparent;
+  border: transparent;
+  transition: all ease-in-out 1.2s;
+}
+
+.clone-modal-container::backdrop {
+  background-color: rgba(0, 0, 0, 0.486);
+}
+
+.ticket-reg-actions-container-modal {
+  width: 60%;
+  height: 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-left: auto;
+  margin-top: -2px;
+  background-color: var(--pri-color);
+  border-right: 2px solid var(--light-color);
+  border-bottom: 2px solid var(--light-color);
+  border-left: 2px solid var(--light-color);
+  border-radius: 0 0 0.3rem 0.3rem;
+}
+
+@media (min-width: 768px) {
+  .hist-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .query-container {
+    grid-column: 1 / 3;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .query {
+    font-size: 1.5rem;
+  }
+
+  .query-name {
+    flex: 0;
+  }
+
+  .query-filter-svg {
+    width: 2rem;
+  }
+
+  .query-filter-chip {
+    font-size: 1.5rem;
+  }
+
+  .filter-dropdown-container {
+    top: 3.5rem;
+  }
+
+  .no-ticket-container {
+    grid-column: 1 / -1;
+  }
+
+  .ticket-container {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .ticket-copy,
+  .ticket-clone,
+  .ticket-count-container {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .ticket-copy-svg,
+  .ticket-clone-svg {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hist-container {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .query-container {
+    justify-content: center;
+    grid-column: 1/4;
+  }
+
+  .query-name {
+    flex: 2 0 0;
+    width: auto;
+  }
+}

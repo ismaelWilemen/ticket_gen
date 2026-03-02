@@ -1,0 +1,29 @@
+@import "colors.css";
+@import "index.css";
+@import "mobile_header.css";
+@import "hist.css";
+@import "registro.css";
+@import "relatorio.css";
+@import "relatorio-gerado.css";
+@font-face {
+  font-family: "Jost";
+  src: url("/static/fonts/Jost-VariableFont_wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Jost";
+}
+
+html {
+  background-color: var(--bg-color);
+}
+
+body {
+  height: 100%;
+  width: 100%;
+}

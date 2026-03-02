@@ -1,0 +1,264 @@
+{% extends "base.html" %} {% block mobile_header %} {% include
+"mobile_header.html" %} {% endblock %} {% block header %} {% include
+"header.html" %} {% endblock %} {% block main %}
+<main class="relatorio-container">
+  <section class="relatorio-form-container">
+    <form
+      method="post"
+      action="/relatorio"
+      name="relatorio_form"
+      class="relatorio-form"
+      id="relatorio_form"
+    >
+      <fieldset class="relatorio-question-container">
+        <legend class="relatorio-question-legend">Chamado pendente?</legend>
+
+        <div>
+          <input
+            type="radio"
+            id="chamado-pendente-sim"
+            name="chamado-pendente"
+            value="sim"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-pendente', this.value)"
+          />
+          <label for="chamado-pendente-sim" class="ticket-form-label"
+            >Sim</label
+          >
+
+          <input
+            type="radio"
+            id="chamado-pendente-nao"
+            name="chamado-pendente"
+            value="nao"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-pendente', this.value)"
+          />
+          <label for="chamado-pendente-nao" class="ticket-form-label"
+            >Não</label
+          >
+        </div>
+        <div id="campo-chamado-pendente" class="campo-container">
+          <label>Quantos chamados pendentes?</label>
+          <input
+            type="number"
+            name="numero-chamado-pendente"
+            class="campo-info-input"
+          />
+        </div>
+      </fieldset>
+
+      <fieldset class="relatorio-question-container">
+        <legend class="relatorio-question-legend">
+          Chamado pendente a mais de 3 dias?
+        </legend>
+
+        <div>
+          <input
+            type="radio"
+            id="chamado-pendente-3dias-sim"
+            name="chamado-pendente-3dias"
+            value="sim"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-3dias', this.value)"
+          />
+          <label for="chamado-pendente-3dias-sim" class="ticket-form-label"
+            >Sim</label
+          >
+
+          <input
+            type="radio"
+            id="chamado-pendente-3dias-nao"
+            name="chamado-pendente-3dias"
+            value="nao"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-3dias', this.value)"
+          />
+          <label for="chamado-pendente-3dias-nao" class="ticket-form-label"
+            >Não</label
+          >
+        </div>
+
+        <div id="campo-chamado-3dias" class="campo-container">
+          <label>Título e número do chamado</label>
+          <input
+            type="text"
+            name="titulo-chamado-3dias"
+            class="campo-info-input"
+          />
+        </div>
+      </fieldset>
+
+      <!-- INFRA -->
+
+      <fieldset class="relatorio-question-container">
+        <legend class="relatorio-question-legend">Chamados pra infra?</legend>
+        <div>
+          <input
+            type="radio"
+            id="chamados-infra-sim"
+            name="chamados-infra"
+            value="sim"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-infra', this.value)"
+          />
+          <label for="chamados-infra-sim" class="ticket-form-label">Sim</label>
+
+          <input
+            type="radio"
+            id="chamados-infra-nao"
+            name="chamados-infra"
+            value="nao"
+            class="ticket-form-info"
+            onchange="toggleField('campo-chamado-infra', this.value)"
+          />
+          <label for="chamados-infra-nao" class="ticket-form-label">Não</label>
+        </div>
+        <div id="campo-chamado-infra" class="campo-container">
+          <fieldset class="campo-container-infra">
+            <legend class="relatorio-question-legend">Quantos chamados?</legend>
+            <input
+              type="text"
+              name="quantidade-chamado-infra"
+              class="ticket-form-info"
+            />
+          </fieldset>
+
+          <fieldset class="relatorio-question-container">
+            <legend class="relatorio-question-legend">
+              Chamado da infra pendente?
+            </legend>
+
+            <div>
+              <input
+                type="radio"
+                id="chamado-pendente-infra-sim"
+                name="chamado-pendente-infra"
+                value="sim"
+                class="ticket-form-info"
+                onchange="
+                  toggleField('campo-chamado-pendente-infra', this.value)
+                "
+              />
+              <label for="chamado-pendente-infra-sim" class="ticket-form-label"
+                >Sim</label
+              >
+
+              <input
+                type="radio"
+                id="chamado-pendente-infra-nao"
+                name="chamado-pendente-infra"
+                value="nao"
+                class="ticket-form-info"
+                onchange="
+                  toggleField('campo-chamado-pendente-infra', this.value)
+                "
+              />
+              <label for="chamado-pendente-infra-nao" class="ticket-form-label"
+                >Não</label
+              >
+            </div>
+            <div id="campo-chamado-pendente-infra" class="campo-container">
+              <label>Quantos chamados pendentes?</label>
+              <input
+                type="text"
+                name="quantidade-chamado-pendente-infra"
+                class="campo-info-input"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset class="relatorio-question-container">
+            <legend class="relatorio-question-legend">
+              Chamado da infra pendente a mais de 3 dias?
+            </legend>
+
+            <div>
+              <input
+                type="radio"
+                id="chamado-pendente-infra-3dias-sim"
+                name="chamado-pendente-infra-3dias"
+                value="sim"
+                class="ticket-form-info"
+                onchange="toggleField('campo-chamado-infra-3dias', this.value)"
+              />
+              <label
+                for="chamado-pendente-infra-3dias-sim"
+                class="ticket-form-label"
+                >Sim</label
+              >
+
+              <input
+                type="radio"
+                id="chamado-pendente-infra-3dias-nao"
+                name="chamado-pendente-infra-3dias"
+                value="nao"
+                class="ticket-form-info"
+                onchange="toggleField('campo-chamado-infra-3dias', this.value)"
+              />
+              <label
+                for="chamado-pendente-infra-3dias-nao"
+                class="ticket-form-label"
+                >Não</label
+              >
+            </div>
+
+            <div id="campo-chamado-infra-3dias" class="campo-container">
+              <label>Título e número do chamado</label>
+              <input
+                type="text"
+                name="quantidade-chamado-infra-3dias"
+                class="campo-info-input"
+              />
+            </div>
+          </fieldset>
+        </div>
+      </fieldset>
+
+      <fieldset class="relatorio-question-container">
+        <legend class="relatorio-question-legend">
+          Algum projeto em andamento?
+        </legend>
+        <div>
+          <input
+            type="radio"
+            id="projeto-andamento-sim"
+            name="projeto-andamento"
+            value="sim"
+            class="ticket-form-info"
+            onchange="toggleField('campo-projeto', this.value)"
+          />
+          <label for="projeto-andamento-sim" class="ticket-form-label"
+            >Sim</label
+          >
+
+          <input
+            type="radio"
+            id="projeto-andamento-nao"
+            name="projeto-andamento"
+            value="nao"
+            class="ticket-form-info"
+            onchange="toggleField('campo-projeto', this.value)"
+          />
+          <label for="projeto-andamento-nao" class="ticket-form-label"
+            >Não</label
+          >
+        </div>
+        <div id="campo-projeto" class="campo-container">
+          <label>Nome do projeto:</label>
+          <input type="text" name="titulo-projeto" class="campo-info-input" />
+        </div>
+      </fieldset>
+    </form>
+  </section>
+  <div class="relatorio-actions-container">
+    <button type="submit" form="relatorio_form" class="relatorio-generate">
+      <span class="relatorio-generate-text">Gerar relatório</span>
+      <img src="/static/img/next.svg" alt="" class="relatorio-generate-svg" />
+    </button>
+  </div>
+</main>
+
+<script src="/static/src/relatorio.js"></script>
+<script src="/static/src/header.js"></script>
+{% endblock %}

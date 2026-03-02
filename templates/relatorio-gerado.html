@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block mobile_header %} {% include
+"mobile_header.html" %} {% endblock %} {% block header %} {% include
+"header.html" %} {% endblock %} {% block main %}
+<main class="relatorio-gerado-container">
+  <div class="relatorio-gerado">
+    <p>
+      &#x1F4CD; Tocantins - TO | Hospitais:<br /><br />&#x1F3E5; Hospital: HRGUR
+      - Hospital de Referência de Gurupi<br /><br />&#x1F539; SX Sigma:<br />&#x1F4CD;
+      Total de chamados: {{ total_chamados }}<br />&#x2705; Chamados resolvidos:
+      {{ chamados_resolvidos }}<br />&#x23F3; Chamados pendentes: {{
+      chamados_pendentes }}<br />&#x1F6A8; Chamados pendentes há mais de 3 dias:
+      {{ chamados_pendentes_3dias }}<br /><br />&#x1F539; Infraestrutura
+      Tocantins:<br />&#x1F4CD; Total de chamados: {{ total_chamados_infra }}<br />&#x2705;
+      Chamados resolvidos: {{ chamados_resolvidos_infra }}<br />&#x23F3;
+      Chamados pendentes: {{ chamados_pendentes_infra }}<br />&#x1F6A8; Chamados
+      pendentes há mais de 3 dias: {{ chamados_pendentes_3dias_infra }}<br /><br />&#x1F6A7;
+      Projetos em andamento:<br />{{ projetos }}
+    </p>
+  </div>
+
+  <div class="relatorio-gerado-action-container">
+    <button type="button" class="relatorio-copy">
+      <img src="/static/img/copy.svg" alt="" class="relatorio-copy-svg" />
+      <img src="/static/img/ok.svg" alt="" class="relatorio-ok-svg" />
+    </button>
+  </div>
+</main>
+
+<script src="/static/src/relatorio.js"></script>
+<script src="/static/src/header.js"></script>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %} {% block mobile_header %} {% include
+"mobile_header.html" %} {% endblock %} {% block header %} {% include
+"header.html" %} {% endblock %} {% block main %}
+<main class="hist-container">
+  <section class="query-container">
+    <input
+      class="query-name query"
+      type="text"
+      name="ticket_name_query"
+      id="ticket_name_query"
+      placeholder="Buscar um ticket pelo título/descricao"
+    />
+    <div class="filter-wrapper">
+      <div class="query-filter-date-wrapper">
+        <div class="query-filter query">
+          <span>Filtro</span>
+          <img class="query-filter-svg" src="/static/img/dropdown.svg" alt="" />
+        </div>
+        <input
+          id="ticket_date_query"
+          class="query-date query"
+          type="date"
+          value="{{ current_date }}"
+        />
+      </div>
+      <div class="filter-dropdown-container">
+        {% if ticket_jf == None %}
+        <span class="query-filter-chip">Sem ticket aberto</span>
+        {% else %}
+        {% for profissao_nome in profissao.keys() %}
+        <span class="query-filter-chip" data-type="profissao">{{ profissao_nome }}</span>
+        {% endfor %}
+        {% for setor_nome in setor.keys() %}
+        <span class="query-filter-chip" data-type="setor">{{ setor_nome }}</span>
+        {% endfor %}
+        {% for solicitante_nome in solicitante.keys() %}
+        <span class="query-filter-chip" data-type="solicitante">{{ solicitante_nome }}</span>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if ticket_jf == None %}
+  <div class="no-ticket-container">
+    <p>Não foram abertos tickets hoje</p>
+  </div>
+
+  {% else %} {% for id, ticket in ticket_jf.items() %}
+  <div class="ticket-container-wrapper">
+    <section class="ticket-container">
+      <div class="ticket-body-container">
+        <div class="ticket-infor-wrapper">
+          <span>Título</span>
+          <p class="ticket-title ticket-info">{{ ticket["titulo"] }}</p>
+        </div>
+        <div class="ticket-info-wrapper ticket-data-wrapper">
+          <span>Data</span>
+          <p class="ticket-data ticket-info">
+            {{ ticket["data"] }}
+          </p>
+        </div>
+        <div class="ticket-info-wrapper">
+          <span>Solicitante</span>
+          <p class="ticket-solicitante ticket-info">
+            {{ ticket["solicitante"] }}
+          </p>
+        </div>
+        <div class="ticket-info-wrapper">
+          <span>Profissão</span>
+          <p class="ticket-profissao ticket-info">{{ ticket["profissao"] }}</p>
+        </div>
+        <div class="ticket-info-wrapper">
+          <span>Setor</span>
+          <p class="ticket-setor ticket-info">{{ ticket["setor"] }}</p>
+        </div>
+        <div class="ticket-info-wrapper">
+          <span>Descrição</span>
+          <p class="ticket-descricao ticket-info">{{ ticket["descricao"] }}</p>
+        </div>
+        <div class="ticket-info-wrapper">
+          <span>Solução</span>
+          <p class="ticket-solucao ticket-info">{{ ticket["solucao"] }}</p>
+        </div>
+      </div>
+    </section>
+    <div class="ticket-hist-actions-container">
+      <button class="ticket-copy">
+        <img src="/static/img/copy.svg" alt="" class="ticket-copy-svg" />
+        <img src="/static/img/ok.svg" alt="" class="ticket-ok-svg" />
+      </button>
+      <button
+        class="ticket-clone"
+        onclick="showCloneModal(true, 'clone-modal-{{ id }}')"
+      >
+        <img src="/static/img/clone.svg" alt="" class="ticket-clone-svg" />
+      </button>
+
+      <dialog id="clone-modal-{{ id }}" class="clone-modal-container">
+        <section
+          id="ticket-form-container-{{ id }}"
+          class="ticket-form-container"
+        >
+          <form
+            method="post"
+            action="/historico"
+            name="ticket_form_{{ id }}"
+            class="ticket-form"
+            id="ticket_form_{{ id }}"
+          >
+            <div class="ticket-form-item-wrapper form-titulo">
+              <label for="titulo" class="ticket-form-label">Título</label>
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="titulo"
+                name="titulo"
+                value="{{ ticket['titulo'] }}"
+              />
+            </div>
+
+            <div class="ticket-form-item-wrapper">
+              <label for="solicitante" class="ticket-form-label"
+                >Solicitante</label
+              >
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="solicitante"
+                name="solicitante"
+                value="{{ ticket['solicitante'] }}"
+              />
+            </div>
+
+            <div class="ticket-form-item-wrapper">
+              <label for="profissao" class="ticket-form-label">Profissão</label>
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="profissao"
+                name="profissao"
+                value="{{ ticket['profissao'] }}"
+              />
+            </div>
+
+            <div class="ticket-form-item-wrapper">
+              <label for="setor" class="ticket-form-label">Setor</label>
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="setor"
+                name="setor"
+                value="{{ ticket['setor'] }}"
+              />
+            </div>
+
+            <div class="ticket-form-item-wrapper">
+              <label for="descricao" class="ticket-form-label">Descrição</label>
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="descricao"
+                name="descricao"
+                value="{{ ticket['descricao'] }}"
+              />
+            </div>
+
+            <div class="ticket-form-item-wrapper form-solucao">
+              <label for="solucao" class="ticket-form-label">Solução</label>
+              <input
+                type="text"
+                class="ticket-form-info"
+                id="solucao"
+                name="solucao"
+                value="{{ ticket['solucao'] }}"
+              />
+            </div>
+          </form>
+        </section>
+
+        <div class="ticket-reg-actions-container-modal">
+          <button type="submit" form="ticket_form_{{ id }}" class="ticket-save">
+            <img src="/static/img/save.svg" alt="" class="ticket-save-svg" />
+          </button>
+          <button
+            type="button"
+            class="ticket-clear"
+            onclick="showCloneModal(false)"
+          >
+            <img src="/static/img/cancel.svg" alt="" class="ticket-clear-svg" />
+          </button>
+        </div>
+      </dialog>
+      {% if ticket["count"] > 1 %}
+      <div class="ticket-count-container">
+        <p class="ticket-count">x{{ ticket["count"] }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %} {% endif %}
+</main>
+<script src="/static/src/header.js"></script>
+<script src="/static/src/hist.js"></script>
+{% endblock %}

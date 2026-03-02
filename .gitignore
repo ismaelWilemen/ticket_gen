@@ -1,0 +1,24 @@
+# Ambiente virtual
+bin/
+include/
+lib/
+lib64/
+share/
+pyvenv.cfg
+
+# Python
+__pycache__/
+*.pyc
+pyrightconfig.json
+
+# Tickets gerados
+tickets/*
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Sistema
+.DS_Store
+Thumbs.db
