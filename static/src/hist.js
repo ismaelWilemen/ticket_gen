@@ -127,6 +127,73 @@ function rebuildChips() {
 }
 
 // ==============================================================
+//                   Copiar ticket pra clipboard
+// ==============================================================
+function copiarTexto(texto) {
+  const el = document.createElement("textarea");
+  el.value = texto;
+  document.body.appendChild(el);
+  el.select();
+  document.execCommand("copy");
+  document.body.removeChild(el);
+}
+
+// ==============================================================
+//                         Evento de cópia
+// ==============================================================
+document.querySelectorAll(".ticket-copy").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const ticket = btn.closest(".ticket-container-wrapper");
+    const titulo = ticket.querySelector(".ticket-title").textContent.trim();
+    const solicitante = ticket
+      .querySelector(".ticket-solicitante")
+      .textContent.trim();
+    const profissao = ticket
+      .querySelector(".ticket-profissao")
+      .textContent.trim();
+    const setor = ticket.querySelector(".ticket-setor").textContent.trim();
+    const descricao = ticket
+      .querySelector(".ticket-descricao")
+      .textContent.trim();
+    const solucao = ticket.querySelector(".ticket-solucao").textContent.trim();
+
+    const texto = `${titulo}
+Solicitante: ${solicitante}
+Profissão: ${profissao}
+Setor: ${setor}
+Descrição: ${descricao}
+Solução: ${solucao}`;
+
+    copiarTexto(texto);
+
+    btn.classList.add("copiado");
+    setTimeout(() => {
+      btn.classList.remove("copiado");
+    }, 2000);
+  });
+});
+
+// ==============================================================
+//                        Modal de clonagem
+// ==============================================================
+const showCloneModal = (show, modalId) => {
+  const modal = document.getElementById(modalId);
+  const container = modal.querySelector(".ticket-form-container");
+
+  if (show) {
+    modal.showModal();
+
+    modal.addEventListener("click", (e) => {
+      if (!container.contains(e.target)) {
+        modal.close();
+      }
+    });
+  } else {
+    modal.close();
+  }
+};
+
+// ==============================================================
 //                   Função principal do filtro
 // ==============================================================
 function applyFilters() {

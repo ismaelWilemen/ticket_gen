@@ -4,7 +4,6 @@ import current_date as cd
 import relatorio_gen as rg
 import create_file as cf
 import load_tickets as lt
-import socket
 import webbrowser
 import threading
 
